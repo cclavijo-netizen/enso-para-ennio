@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENSŌ para Ennio · 20 clientes sin que todo pase por ti</title>
+<meta name="description" content="Cómo ENSŌ Master te ayuda a atender 20 clientes a la vez sin que todo pase por ti.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#191919; --bg-2:#202020; --surface:#242424; --line:#333333;
+    --text:#F2F4F7; --text-2:#A9B0BB; --text-3:#7C8490;
+    --blue:#1F8BFF; --blue-deep:#0A4FB8; --blue-wash:rgba(31,139,255,.10);
+    --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+  section{padding:120px 0;border-top:1px solid var(--line)}
+  .label{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:28px;display:block}
+  h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.03em;line-height:1.05}
+  h1{font-size:clamp(44px,7vw,92px);font-weight:800}
+  h2{font-size:clamp(34px,4.6vw,58px);font-weight:700;max-width:900px}
+  h3{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+  .accent{color:var(--blue)}
+  .lead{font-size:clamp(19px,2vw,23px);color:var(--text-2);max-width:720px;margin-top:28px}
+  p{color:var(--text-2)}
+  .muted{color:var(--text-3);font-size:14px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:10;background:rgba(25,25,25,.92);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .logo{font-family:"Inter Tight";font-weight:800;font-size:22px;letter-spacing:.02em}
+  nav .for{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.12em;color:var(--text-3);text-transform:uppercase}
+
+  /* HERO */
+  .hero{padding:140px 0 120px;border-top:0}
+  .quote{margin-top:64px;padding-left:24px;border-left:2px solid var(--blue);max-width:760px}
+  .quote p{font-size:21px;color:var(--text);font-style:italic}
+  .quote span{display:block;margin-top:12px;font-family:"JetBrains Mono";font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);font-style:normal}
+
+  /* HOY VS ENSO */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:64px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .side{padding:48px 40px}
+  .side + .side{border-left:1px solid var(--line);background:var(--bg-2)}
+  .side .tag{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+  .side.enso .tag{color:var(--blue)}
+  .side h3{margin:12px 0 32px}
+  .flow{display:flex;flex-direction:column;align-items:center;gap:0}
+  .node{width:100%;max-width:340px;border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:var(--surface);text-align:center}
+  .node b{display:block;font-family:"Inter Tight";font-size:18px;color:var(--text)}
+  .node small{font-size:14px;color:var(--text-3)}
+  .node.hot{border-color:#E5484D;background:rgba(229,72,77,.08)}
+  .node.hot b{color:#FF8A8E}
+  .node.blue{border-color:var(--blue);background:var(--blue-wash)}
+  .node.blue b{color:#7DBBFF}
+  .arrow{width:1px;height:28px;background:var(--line);position:relative}
+  .arrow::after{content:"";position:absolute;bottom:-1px;left:-4px;border:4px solid transparent;border-top:6px solid var(--line)}
+  .arrow.up::after{bottom:auto;top:-7px;border-top:4px solid transparent;border-bottom:6px solid #E5484D}
+  .arrow.up{background:#E5484D}
+  .row3{display:flex;gap:10px;width:100%;max-width:340px}
+  .row3 .node{padding:12px 8px}
+  .row3 .node b{font-size:15px}
+  .side ul{list-style:none;margin-top:36px}
+  .side li{padding:12px 0;border-top:1px solid var(--line);font-size:16px;color:var(--text-2)}
+  .side li::before{content:"— ";color:var(--text-3)}
+  .side.enso li::before{color:var(--blue)}
+
+  /* CALCULADORA */
+  .calc{display:grid;grid-template-columns:380px 1fr;gap:64px;margin-top:64px;align-items:start}
+  .controls{display:flex;flex-direction:column;gap:32px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:15px;color:var(--text-2);margin-bottom:10px}
+  .ctrl output{font-family:"JetBrains Mono";color:var(--text);font-weight:600}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:var(--line);border-radius:4px;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--blue);cursor:pointer;border:3px solid var(--bg)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--blue);cursor:pointer;border:3px solid var(--bg)}
+  .bars{display:flex;flex-direction:column;gap:36px}
+  .bar-row .bar-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+  .bar-row .bar-head span{font-size:15px;color:var(--text-2)}
+  .bar-row .bar-head strong{font-family:"Inter Tight";font-size:44px;font-weight:800;letter-spacing:-.03em}
+  .track{position:relative;height:14px;background:var(--surface);border-radius:8px;overflow:visible}
+  .fill{height:100%;border-radius:8px;transition:width .35s ease}
+  .fill.today{background:#5A6170}
+  .fill.enso{background:var(--blue)}
+  .goal{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--text)}
+  .goal::after{content:"Meta: 20";position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-family:"JetBrains Mono";font-size:11px;letter-spacing:.1em;color:var(--text-2);white-space:nowrap}
+  .verdict{margin-top:8px;padding:28px 32px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2)}
+  .verdict p{color:var(--text);font-size:19px}
+  .verdict .big{font-family:"Inter Tight";font-weight:800;color:var(--blue)}
+
+  /* LO QUE CONSTRUIMOS */
+  .build{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .item{padding:40px 40px 40px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:64px 1fr;gap:8px}
+  .item:nth-child(even){padding:40px 0 40px 40px;border-left:1px solid var(--line)}
+  .item .n{font-family:"JetBrains Mono";color:var(--blue);font-size:14px;padding-top:6px}
+  .item p{margin-top:10px;font-size:16px}
+  .item .who{margin-top:16px;font-family:"JetBrains Mono";font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+
+  /* RUTA */
+  .route{margin-top:72px;position:relative}
+  .route::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;position:relative}
+  .step .dot{width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);margin-bottom:28px}
+  .step.win .dot{background:var(--blue)}
+  .step .when{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  .step h3{margin:10px 0 12px;font-size:21px}
+  .step p{font-size:15px}
+  .metric{margin-top:72px;display:flex;gap:48px;align-items:center;padding:40px;border:1px solid var(--line);border-radius:16px}
+  .metric .num{font-family:"Inter Tight";font-weight:800;font-size:64px;letter-spacing:-.04em;color:var(--blue);line-height:1}
+  .metric p{color:var(--text);font-size:19px;max-width:640px}
+
+  /* POR QUE */
+  .why{margin-top:64px;display:grid;grid-template-columns:1.1fr .9fr;gap:72px}
+  .why .points div{padding:24px 0;border-top:1px solid var(--line)}
+  .why .points b{font-family:"Inter Tight";font-size:20px;color:var(--text);display:block;margin-bottom:6px;letter-spacing:-.01em}
+  .why .points p{font-size:16px}
+  .people{display:flex;flex-direction:column;gap:24px}
+  .person{padding:28px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2)}
+  .person b{font-family:"Inter Tight";font-size:20px;display:block}
+  .person span{font-size:15px;color:var(--text-2)}
+  .clients{margin-top:8px;font-size:15px;color:var(--text-3)}
+  .clients strong{color:var(--text-2);font-weight:500}
+
+  /* INVERSION */
+  .invest{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .price{padding:48px 44px}
+  .price + .price{border-left:1px solid var(--line)}
+  .price .tag{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+  .price .amount{font-family:"Inter Tight";font-weight:800;font-size:60px;letter-spacing:-.04em;margin:12px 0 4px}
+  .price .amount small{font-size:20px;font-weight:600;color:var(--text-2);letter-spacing:0}
+  .price.main{background:var(--blue-wash)}
+  .price.main .tag{color:var(--blue)}
+  .guarantee{margin-top:32px;padding:32px 36px;border-left:2px solid var(--blue);background:var(--bg-2);border-radius:0 12px 12px 0}
+  .guarantee b{font-family:"Inter Tight";font-size:20px;display:block;margin-bottom:8px}
+  .guarantee p{color:var(--text)}
+
+  /* CIERRE */
+  .close{text-align:left;padding:140px 0}
+  .cta{display:inline-block;margin-top:48px;padding:20px 32px;background:var(--blue);color:#fff;font-family:"Inter Tight";font-weight:700;font-size:19px;border-radius:10px;text-decoration:none;transition:background .2s}
+  .cta:hover{background:var(--blue-deep)}
+  footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(--text-3)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media (max-width:900px){
+    section{padding:88px 0}
+    .compare,.calc,.build,.why,.invest{grid-template-columns:1fr}
+    .side + .side,.price + .price{border-left:0;border-top:1px solid var(--line)}
+    .item,.item:nth-child(even){padding:32px 0;border-left:0}
+    .steps{grid-template-columns:1fr 1fr;row-gap:48px}
+    .route::before{display:none}
+    .metric{flex-direction:column;align-items:flex-start;gap:20px}
+    .calc{gap:48px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">ENSŌ</div>
+    <div class="for">Preparado para Ennio Villarroel · Dic 2026</div>
+  </div>
+</nav>
+
+<!-- 1 · HERO -->
+<header class="hero">
+  <div class="wrap">
+    <span class="label">ENSŌ Master · Tu caso</span>
+    <h1>20 clientes a la vez.<br><span class="accent">Sin que todo pase por ti.</span></h1>
+    <p class="lead">Tu consultora no tiene un problema de talento. Tiene un problema de sistema: hoy el sistema eres tú. En cuatro meses lo sacamos de tu cabeza y lo ponemos a trabajar en tu equipo.</p>
+    <div class="quote">
+      <p>«Cómo hacemos para que no dependa todo de mí, para yo poder crecer y escalar y poder atender 20 clientes simultáneamente, sin colapsar ni perder calidad.»</p>
+      <span>Ennio Villarroel · lo que nos contaste</span>
+    </div>
+  </div>
+</header>
+
+<!-- 2 · HOY VS ENSO -->
+<section id="hoy">
+  <div class="wrap">
+    <span class="label">El cuello de botella</span>
+    <h2>Hoy tu equipo ejecuta, pero <span class="accent">las decisiones regresan a ti.</span></h2>
+    <p class="lead">Mientras cada problema tenga que pasar por tu escritorio, tu techo de clientes es tu agenda. Contratar más no lo resuelve: solo suma gente esperando tu respuesta.</p>
+
+    <div class="compare">
+      <div class="side">
+        <div class="tag">Hoy</div>
+        <h3>Todo pasa por ti</h3>
+        <div class="flow">
+          <div class="row3">
+            <div class="node"><b>Cliente</b></div>
+            <div class="node"><b>Cliente</b></div>
+            <div class="node"><b>Cliente</b></div>
+          </div>
+          <div class="arrow"></div>
+          <div class="node"><b>Tus 2 project managers</b><small>Ejecutan lo que tú definiste</small></div>
+          <div class="arrow up"></div>
+          <div class="node hot"><b>Ennio</b><small>Estrategia, decisiones, problemas, propuestas</small></div>
+        </div>
+        <ul>
+          <li>El método vive en tu cabeza</li>
+          <li>Cada excepción espera tu respuesta</li>
+          <li>Cada cliente nuevo te quita horas a ti</li>
+        </ul>
+      </div>
+
+      <div class="side enso">
+        <div class="tag">Con ENSŌ</div>
+        <h3>Tu equipo decide con criterios</h3>
+        <div class="flow">
+          <div class="row3">
+            <div class="node"><b>Cliente</b></div>
+            <div class="node"><b>Cliente</b></div>
+            <div class="node"><b>Cliente</b></div>
+          </div>
+          <div class="arrow"></div>
+          <div class="node blue"><b>Equipo + agentes</b><small>Playbook, reglas de decisión, propuestas y reportes con agentes</small></div>
+          <div class="arrow"></div>
+          <div class="node"><b>Ennio</b><small>Solo estrategia y lo que de verdad es excepción</small></div>
+        </div>
+        <ul>
+          <li>Tu método, escrito y replicable</li>
+          <li>Tu equipo sabe qué decide y qué te escala</li>
+          <li>Los agentes hacen el trabajo repetitivo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · CALCULADORA -->
+<section id="cuenta">
+  <div class="wrap">
+    <span class="label">La cuenta</span>
+    <h2>Tu techo de clientes lo pone <span class="accent">tu tiempo.</span></h2>
+    <p class="lead">Mueve los controles con tus números. Así se ve cuántos clientes caben hoy en tu semana y cuántos caben cuando tu equipo deja de escalarte todo.</p>
+
+    <div class="calc">
+      <div class="controls">
+        <div class="ctrl">
+          <label for="hours">Horas a la semana que le das a la operación <output id="o-hours">40</output></label>
+          <input id="hours" type="range" min="15" max="60" step="1" value="40">
+        </div>
+        <div class="ctrl">
+          <label for="perClient">Horas tuyas por cliente a la semana <output id="o-per">4</output></label>
+          <input id="perClient" type="range" min="1" max="10" step="0.5" value="4">
+        </div>
+        <div class="ctrl">
+          <label for="freed">Tiempo tuyo que libera ENSŌ por cliente <output id="o-freed">50 %</output></label>
+          <input id="freed" type="range" min="20" max="80" step="5" value="50">
+        </div>
+        <div class="ctrl">
+          <label for="fee">Lo que te paga un cliente al mes (USD) <output id="o-fee">1.500</output></label>
+          <input id="fee" type="range" min="300" max="6000" step="100" value="1500">
+        </div>
+        <p class="muted">Cifras ilustrativas. Las calibramos juntos en la primera semana con tus datos reales.</p>
+      </div>
+
+      <div class="bars">
+        <div class="bar-row">
+          <div class="bar-head"><span>Clientes que caben hoy</span><strong id="cap-today">10</strong></div>
+          <div class="track"><div class="fill today" id="f-today"></div><div class="goal" id="goal1"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Clientes que caben con ENSŌ</span><strong class="accent" id="cap-enso">20</strong></div>
+          <div class="track"><div class="fill enso" id="f-enso"></div><div class="goal" id="goal2"></div></div>
+        </div>
+        <div class="verdict">
+          <p id="verdict-text"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · LO QUE CONSTRUIMOS -->
+<section id="construimos">
+  <div class="wrap">
+    <span class="label">Lo que construimos contigo</span>
+    <h2>No es un curso ni una herramienta más. <span class="accent">Es tu sistema, funcionando.</span></h2>
+
+    <div class="build">
+      <div class="item">
+        <div class="n">01</div>
+        <div>
+          <h3>Tu método, fuera de tu cabeza</h3>
+          <p>Documentamos cómo diagnosticas un negocio, cómo armas la estrategia y cómo la ejecutas. Un playbook que tu equipo puede seguir sin preguntarte.</p>
+          <div class="who">Primera victoria · semana 2</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="n">02</div>
+        <div>
+          <h3>Reglas de decisión para tu equipo</h3>
+          <p>Qué decide cada project manager, qué escala y a quién. Lo que hoy regresa a ti se resuelve donde ocurre.</p>
+          <div class="who">Día 30</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="n">03</div>
+        <div>
+          <h3>Agentes en la entrega</h3>
+          <p>Agentes de IA ya configurados sobre tu método: diagnóstico de cliente nuevo, borradores de propuesta, reportes de avance y seguimiento. Tu equipo revisa; no arranca de cero.</p>
+          <div class="who">Día 60</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="n">04</div>
+        <div>
+          <h3>Captación repetible</h3>
+          <p>Con capacidad libre, el siguiente paso es llenarla sin depender solo de referidos: prospección, calificación y seguimiento con agentes.</p>
+          <div class="who">Mes 4</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · RUTA -->
+<section id="ruta">
+  <div class="wrap">
+    <span class="label">La ruta · 4 meses</span>
+    <h2>Primeros resultados en <span class="accent">60 días o menos.</span></h2>
+
+    <div class="route">
+      <div class="steps">
+        <div class="step win">
+          <div class="dot"></div>
+          <div class="when">Semanas 1–2</div>
+          <h3>Sacar el método</h3>
+          <p>Sesiones contigo para documentar tu forma de trabajar. Medimos la línea base: cuántas veces por semana algo regresa a ti.</p>
+        </div>
+        <div class="step">
+          <div class="dot"></div>
+          <div class="when">Día 30</div>
+          <h3>Equipo con criterios</h3>
+          <p>Playbook y reglas de decisión en manos de tus project managers. Primer agente trabajando.</p>
+        </div>
+        <div class="step">
+          <div class="dot"></div>
+          <div class="when">Día 60</div>
+          <h3>Agentes en la entrega</h3>
+          <p>Propuestas y reportes con agentes. Comparamos contra la línea base: menos escalamientos, más horas tuyas libres.</p>
+        </div>
+        <div class="step">
+          <div class="dot"></div>
+          <div class="when">Mes 4</div>
+          <h3>Listo para crecer</h3>
+          <p>Captación repetible y un tablero para ver tu operación sin preguntarle a nadie. El sistema se queda en tu empresa.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="metric">
+      <div class="num">1 número</div>
+      <p>Medimos el avance con una sola pregunta: <strong>¿cuántas veces por semana un problema regresa a ti?</strong> Lo contamos en la semana 1 y lo volvemos a contar cada mes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · POR QUE NOSOTROS -->
+<section id="nosotros">
+  <div class="wrap">
+    <span class="label">Por qué ENSŌ</span>
+    <h2>Experiencia real vendiendo, <span class="accent">más agentes que ya funcionan.</span></h2>
+
+    <div class="why">
+      <div class="points">
+        <div><b>No es IA, son agentes</b><p>Primero resolvemos el problema de negocio con experiencia. Después aplicamos agentes ya configurados para ese problema.</p></div>
+        <div><b>No lo hacemos por ti</b><p>Te acompañamos con tecnología, conocimiento y comunidad, para que el sistema se quede en tu empresa y no dependa de nosotros.</p></div>
+        <div><b>Una metodología probada</b><p>Multiply: atraer, convertir y crecer. Aplicada en empresas de servicios en Colombia y México.</p></div>
+        <div><b>Lo que construyas, lo multiplicas</b><p>Lo que armemos para tu operación también fortalece lo que les entregas a tus clientes.</p></div>
+      </div>
+      <div class="people">
+        <div class="person"><b>Camilo Clavijo</b><span>CEO de ENSŌ. Lideró una operación de ventas de LATAM en HubSpot y pasó por Google e IBM.</span></div>
+        <div class="person"><b>Mateo Folador</b><span>Construye la tecnología y los agentes de ENSŌ.</span></div>
+        <p class="clients">Empresas que trabajan con ENSŌ: <strong>Eikon Digital, Prisier, Liceo Boston, Fortia, OOH Redes Digitales.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · INVERSION -->
+<section id="inversion">
+  <div class="wrap">
+    <span class="label">Inversión</span>
+    <h2>Una sola opción, <span class="accent">con precio fijo.</span></h2>
+    <p class="lead">ENSŌ Master: 4 meses de acompañamiento, metodología, agentes configurados y comunidad.</p>
+
+    <div class="invest">
+      <div class="price main">
+        <div class="tag">De contado</div>
+        <div class="amount">USD 4.500 <small>+ IVA</small></div>
+        <p>Un pago al arrancar.</p>
+      </div>
+      <div class="price">
+        <div class="tag">En dos pagos</div>
+        <div class="amount">USD 5.200 <small>+ IVA</small></div>
+        <p>La mitad al arrancar y la mitad al segundo mes.</p>
+      </div>
+    </div>
+
+    <div class="guarantee">
+      <b>Lo del día 30 lo garantizamos</b>
+      <p>Si al día 30 no tienes tu playbook documentado y tus reglas de decisión en manos de tu equipo, seguimos trabajando sin costo hasta que estén.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · CIERRE -->
+<section class="close">
+  <div class="wrap">
+    <span class="label">Siguiente paso</span>
+    <h2>Arrancamos la primera semana de enero. <span class="accent">En febrero ya no todo pasa por ti.</span></h2>
+    <a class="cta" href="mailto:cclavijo@beenso.com?subject=Arrancamos%20ENS%C5%8C%20Master">Quiero arrancar</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>ENSŌ · Simplificar para multiplicar · beenso.com</span>
+    <span>Documento preparado para Ennio Villarroel</span>
+  </div>
+</footer>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString('es-CO');
+  const MAXV = 40; // escala de las barras (clientes)
+  function update(){
+    const h = +$('hours').value, per = +$('perClient').value, freed = +$('freed').value, fee = +$('fee').value;
+    $('o-hours').textContent = h;
+    $('o-per').textContent = per.toString().replace('.', ',');
+    $('o-freed').textContent = freed + ' %';
+    $('o-fee').textContent = fmt(fee);
+    const today = Math.floor(h / per);
+    const ensoPer = per * (1 - freed/100);
+    const enso = Math.floor(h / ensoPer);
+    $('cap-today').textContent = today;
+    $('cap-enso').textContent = enso;
+    $('f-today').style.width = Math.min(today/MAXV*100,100) + '%';
+    $('f-enso').style.width = Math.min(enso/MAXV*100,100) + '%';
+    const g = (20/MAXV*100) + '%';
+    $('goal1').style.left = g; $('goal2').style.left = g;
+    const extra = Math.max(Math.min(enso,20) - today, 0);
+    let t;
+    if (today >= 20) {
+      t = 'Con estos números ya te caben 20 clientes en la semana. El reto entonces no es tu tiempo: es la calidad y la captación. Eso también lo trabajamos.';
+    } else if (enso >= 20) {
+      t = `Hoy te caben <span class="big">${today}</span> clientes. Con ENSŌ llegas a tu meta de 20. Son <span class="big">${extra}</span> clientes más, unos <span class="big">USD ${fmt(extra*fee)}</span> al mes que hoy no caben en tu semana.`;
+    } else {
+      t = `Hoy te caben <span class="big">${today}</span> clientes. Con ENSŌ, <span class="big">${enso}</span>: unos <span class="big">USD ${fmt(extra*fee)}</span> más al mes. Para llegar a 20, el equipo tiene que asumir todavía más de lo que hoy hace por ti.`;
+    }
+    $('verdict-text').innerHTML = t;
+  }
+  ['hours','perClient','freed','fee'].forEach(id => $(id).addEventListener('input', update));
+  update();
+</script>
+</body>
+</html>
