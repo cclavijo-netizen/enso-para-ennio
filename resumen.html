@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lo que te cuesta que todo pase por ti · ENSŌ para Ennio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page{size:1280px 720px;margin:0}
+  :root{--bg:#191919;--bg-2:#202020;--surface:#242424;--line:#333;--text:#F2F4F7;--text-2:#A9B0BB;--text-3:#7C8490;--blue:#1F8BFF;--red:#FF8A8E}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg)}
+  body{color:var(--text);font-family:Inter,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:1280px;height:720px;padding:72px 96px;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:var(--bg);margin:0 auto}
+  @media screen{.page{margin:24px auto;border:1px solid var(--line);border-radius:12px}}
+  .label{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:24px}
+  h1,h2,h3{font-family:"Inter Tight",sans-serif;letter-spacing:-.03em;line-height:1.04}
+  h1{font-size:84px;font-weight:800}
+  h2{font-size:52px;font-weight:700;max-width:1000px}
+  h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
+  .accent{color:var(--blue)} .red{color:var(--red)}
+  p{color:var(--text-2);font-size:19px;line-height:1.55}
+  .foot{position:absolute;left:96px;right:96px;bottom:36px;display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+  .logo{font-family:"Inter Tight";font-weight:800;font-size:22px;letter-spacing:.02em}
+
+  /* portada */
+  .cover{display:flex;flex-direction:column;justify-content:center}
+  .cover .logo{position:absolute;top:64px;left:96px}
+  .cover p.sub{font-size:24px;margin-top:32px;max-width:820px}
+  .ring{position:absolute;right:-160px;top:50%;transform:translateY(-50%);width:560px;height:560px;border-radius:50%;border:2px solid rgba(31,139,255,.35)}
+  .ring::after{content:"";position:absolute;inset:60px;border-radius:50%;border:1px solid rgba(31,139,255,.15)}
+
+  /* quote page */
+  .quote{margin-top:40px;padding-left:28px;border-left:3px solid var(--blue);max-width:980px}
+  .quote p{font-size:30px;color:var(--text);font-style:italic;line-height:1.4;font-family:"Inter Tight";letter-spacing:-.01em}
+  .quote span{display:block;margin-top:14px;font-family:"JetBrains Mono";font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+  .chain{display:flex;align-items:center;gap:18px;margin-top:56px}
+  .chip{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:16px 22px;font-family:"Inter Tight";font-weight:700;font-size:19px}
+  .chip small{display:block;font-family:Inter;font-weight:400;font-size:13px;color:var(--text-3);margin-top:2px}
+  .chip.hot{border-color:#E5484D;background:rgba(229,72,77,.08);color:var(--red)}
+  .arr{color:var(--text-3);font-size:22px}
+
+  /* dolor */
+  .pain{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;margin-top:32px;align-items:start}
+  .big{font-family:"Inter Tight";font-weight:800;font-size:84px;letter-spacing:-.05em;line-height:1;color:var(--red);white-space:nowrap}
+  .big small{font-size:28px;letter-spacing:-.01em;color:var(--text-2);font-weight:600}
+  .pain .note{margin-top:18px;font-size:18px}
+  table{width:100%;border-collapse:collapse;font-size:17px}
+  th{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);font-weight:500;text-align:right;padding:0 0 14px}
+  th:first-child{text-align:left}
+  td{padding:16px 0;border-top:1px solid var(--line);text-align:right;font-family:"Inter Tight";font-weight:700;font-size:22px;color:var(--text)}
+  td:first-child{text-align:left;font-family:Inter;font-weight:500;font-size:16px;color:var(--text-2)}
+  td.hl{color:var(--red)}
+  .tcap{margin-top:14px;font-size:13px;color:var(--text-3)}
+
+  /* tres costos */
+  .costs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
+  .cost{padding:32px 32px 0 0}
+  .cost + .cost{padding-left:32px;border-left:1px solid var(--line)}
+  .cost .n{font-family:"Inter Tight";font-weight:800;font-size:56px;letter-spacing:-.04em;color:var(--text);line-height:1}
+  .cost h3{margin:16px 0 8px}
+  .cost p{font-size:16px}
+
+  /* ganancia */
+  .gain{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:44px}
+  .bar-row{margin-bottom:34px}
+  .bar-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+  .bar-head span{font-size:16px;color:var(--text-2)}
+  .bar-head strong{font-family:"Inter Tight";font-size:48px;font-weight:800;letter-spacing:-.03em}
+  .track{position:relative;height:14px;background:var(--surface);border-radius:8px}
+  .fill{height:100%;border-radius:8px}
+  .goal{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--text);left:50%}
+  .builds div{padding:16px 0;border-top:1px solid var(--line)}
+  .builds b{font-family:"Inter Tight";font-size:19px;display:block}
+  .builds span{font-size:15px;color:var(--text-2)}
+  .builds em{font-style:normal;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.1em;color:var(--blue);text-transform:uppercase;float:right;padding-top:4px}
+
+  /* payback */
+  .payback{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:48px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .pb{padding:44px 48px}
+  .pb + .pb{border-left:1px solid var(--line);background:rgba(31,139,255,.08)}
+  .pb .tag{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+  .pb + .pb .tag{color:var(--blue)}
+  .pb .n{font-family:"Inter Tight";font-weight:800;font-size:80px;letter-spacing:-.05em;line-height:1;margin:14px 0 10px}
+  .pb p{font-size:18px}
+  .after{margin-top:32px;font-size:22px;color:var(--text);font-family:"Inter Tight";font-weight:600;letter-spacing:-.01em}
+
+  /* siguiente */
+  .next{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:44px}
+  .route div{display:grid;grid-template-columns:120px 1fr;padding:15px 0;border-top:1px solid var(--line)}
+  .route em{font-style:normal;font-family:"JetBrains Mono";font-size:12px;letter-spacing:.1em;color:var(--blue);text-transform:uppercase;padding-top:4px}
+  .route b{font-family:"Inter Tight";font-size:19px;display:block}
+  .route span{font-size:15px;color:var(--text-2)}
+  .bring{padding:36px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2)}
+  .bring h3{font-size:24px;margin-bottom:18px}
+  .bring ol{padding-left:22px}
+  .bring li{color:var(--text);font-size:19px;padding:8px 0}
+  .bring .when{margin-top:22px;font-family:"JetBrains Mono";font-size:13px;letter-spacing:.08em;color:var(--blue);text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<!-- 1 PORTADA -->
+<section class="page cover">
+  <div class="logo">ENSŌ</div>
+  <div class="ring"></div>
+  <span class="label">Para Ennio Villarroel · 28 de diciembre de 2026</span>
+  <h1>Lo que te cuesta<br>que todo <span class="accent">pase por ti.</span></h1>
+  <p class="sub">Y lo que ganas cuando tu consultora deja de depender de tu agenda. La cuenta, antes de hablar.</p>
+  <div class="foot"><span>ENSŌ · Simplificar para multiplicar</span><span>beenso.com</span></div>
+</section>
+
+<!-- 2 TU META -->
+<section class="page">
+  <span class="label">Lo que nos contaste</span>
+  <h2>Tu cuello de botella no es vender. <span class="accent">Es que todo vuelve a ti.</span></h2>
+  <div class="quote">
+    <p>«Cómo hacemos para que no dependa todo de mí, para yo poder crecer y escalar y poder atender 20 clientes simultáneamente, sin colapsar ni perder calidad.»</p>
+    <span>Ennio Villarroel · formulario de ENSŌ Master</span>
+  </div>
+  <div class="chain">
+    <div class="chip">Clientes</div><div class="arr">→</div>
+    <div class="chip">Tus 2 project managers<small>ejecutan</small></div><div class="arr">→</div>
+    <div class="chip hot">Ennio<small>decisiones, problemas, estrategia</small></div>
+  </div>
+  <div class="foot"><span>ENSŌ para Ennio</span><span>02</span></div>
+</section>
+
+<!-- 3 EL DOLOR EN NUMEROS -->
+<section class="page">
+  <span class="label">Lo que te cuesta hoy</span>
+  <h2>Cada cliente que no cabe en tu semana <span class="red">es plata que se queda en la mesa.</span></h2>
+  <div class="pain">
+    <div>
+      <div class="big">USD 180.000</div><div style="font-family:Inter Tight;font-size:26px;font-weight:600;color:#A9B0BB;margin-top:8px">al año sin facturar</div>
+      <p class="note">Si hoy atiendes 10 clientes y tu meta son 20, con una tarifa de USD 1.500 al mes por cliente, la distancia a tu meta son <strong style="color:#F2F4F7">USD 15.000 al mes</strong>. Cada mes que esperas es un mes de esa cifra.</p>
+    </div>
+    <div>
+      <table>
+        <tr><th>Tarifa mensual por cliente</th><th>Te faltan 5 clientes</th><th>Te faltan 10</th></tr>
+        <tr><td>USD 1.000</td><td>60.000</td><td>120.000</td></tr>
+        <tr><td>USD 1.500</td><td>90.000</td><td class="hl">180.000</td></tr>
+        <tr><td>USD 2.500</td><td>150.000</td><td>300.000</td></tr>
+      </table>
+      <p class="tcap">USD al año. Cálculo: clientes que faltan × tarifa mensual × 12. Supuestos de referencia: en la llamada los cambiamos por tus números reales.</p>
+    </div>
+  </div>
+  <div class="foot"><span>ENSŌ para Ennio</span><span>03</span></div>
+</section>
+
+<!-- 4 LOS COSTOS QUE NO SE VEN -->
+<section class="page">
+  <span class="label">Y lo que no sale en la factura</span>
+  <h2>El dolor también se paga <span class="red">en tiempo, calidad y equipo.</span></h2>
+  <div class="costs">
+    <div class="cost">
+      <div class="n">40 h</div>
+      <h3>Tu semana tiene techo</h3>
+      <p>Si cada cliente te pide 4 horas a la semana, con 40 horas de operación tu techo son 10 clientes. Contratar más no lo sube: suma gente esperando tu respuesta.</p>
+    </div>
+    <div class="cost">
+      <div class="n">1 → 20</div>
+      <h3>La calidad cae al crecer</h3>
+      <p>Si el método vive en tu cabeza, cada cliente nuevo recibe un poco menos de ti. Con 20 clientes, eso se nota en la renovación.</p>
+    </div>
+    <div class="cost">
+      <div class="n">2</div>
+      <h3>Tu equipo espera en vez de decidir</h3>
+      <p>Tus 2 project managers tienen capacidad, pero no tienen criterios escritos para decidir sin ti. Ese talento hoy está frenado.</p>
+    </div>
+  </div>
+  <div class="foot"><span>ENSŌ para Ennio</span><span>04</span></div>
+</section>
+
+<!-- 5 LO QUE GANAS -->
+<section class="page">
+  <span class="label">Lo que ganas con ENSŌ</span>
+  <h2>Si tu equipo resuelve lo que hoy te escala, <span class="accent">tu techo se duplica.</span></h2>
+  <div class="gain">
+    <div>
+      <div class="bar-row">
+        <div class="bar-head"><span>Clientes que caben hoy</span><strong>10</strong></div>
+        <div class="track"><div class="fill" style="width:25%;background:#5A6170"></div><div class="goal"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span>Clientes que caben con ENSŌ</span><strong class="accent">20</strong></div>
+        <div class="track"><div class="fill" style="width:50%;background:var(--blue)"></div><div class="goal"></div></div>
+      </div>
+      <p style="font-size:15px;color:var(--text-3)">Ejemplo: 40 horas de operación; ENSŌ libera la mitad de tus horas por cliente (de 4 a 2). La línea blanca es tu meta de 20.</p>
+    </div>
+    <div class="builds">
+      <div><em>Semana 2</em><b>Tu método, fuera de tu cabeza</b><span>Un playbook que tu equipo sigue sin preguntarte.</span></div>
+      <div><em>Día 30</em><b>Reglas de decisión</b><span>Qué decide cada project manager y qué te escala.</span></div>
+      <div><em>Día 60</em><b>Agentes en la entrega</b><span>Diagnósticos, propuestas y reportes con agentes de IA.</span></div>
+      <div><em>Mes 4</em><b>Captación repetible</b><span>Para llenar la capacidad que liberaste.</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>ENSŌ para Ennio</span><span>05</span></div>
+</section>
+
+<!-- 6 SE PAGA -->
+<section class="page">
+  <span class="label">El retorno</span>
+  <h2>ENSŌ se paga con <span class="accent">uno o dos clientes nuevos.</span></h2>
+  <div class="payback">
+    <div class="pb">
+      <div class="tag">Con 1 cliente nuevo</div>
+      <div class="n">&lt; 4 meses</div>
+      <p>Recuperas la inversión antes de terminar el acompañamiento.</p>
+    </div>
+    <div class="pb">
+      <div class="tag">Con 2 clientes nuevos</div>
+      <div class="n">&lt; 2 meses</div>
+      <p>Recuperas la inversión en la mitad del programa. Lo demás es ganancia.</p>
+    </div>
+  </div>
+  <p class="after">Y si llegas a tu meta de 20, son hasta USD 180.000 más al año. Lo que construimos se queda en tu empresa.</p>
+  <p class="tcap" style="margin-top:12px">Cálculo sobre clientes de USD 1.500 al mes. En la llamada lo ajustamos con tu tarifa real.</p>
+  <div class="foot"><span>ENSŌ para Ennio</span><span>06</span></div>
+</section>
+
+<!-- 7 SIGUIENTE -->
+<section class="page">
+  <span class="label">En la llamada</span>
+  <h2>En 30 minutos lo calculamos <span class="accent">con tus números.</span></h2>
+  <div class="next">
+    <div class="route">
+      <div><em>Semanas 1–2</em><p style="font-size:inherit"><b>Sacar el método</b><span>Y medir cuántas veces por semana algo regresa a ti.</span></p></div>
+      <div><em>Día 30</em><p style="font-size:inherit"><b>Tu equipo decide con criterios</b><span>Primer agente trabajando.</span></p></div>
+      <div><em>Día 60</em><p style="font-size:inherit"><b>Primeros resultados</b><span>Menos escalamientos, más horas tuyas libres.</span></p></div>
+      <div><em>Mes 4</em><p style="font-size:inherit"><b>Listo para 20 clientes</b><span>El sistema se queda en tu empresa.</span></p></div>
+    </div>
+    <div class="bring">
+      <h3>Trae tres datos</h3>
+      <ol>
+        <li>Cuántos clientes atiendes hoy</li>
+        <li>Cuánto te paga uno, en promedio, al mes</li>
+        <li>Cuántas horas a la semana le dedicas tú a cada uno</li>
+      </ol>
+      <div class="when">Lunes 28 · 10:00 a. m. (Bogotá) · Camilo Clavijo</div>
+    </div>
+  </div>
+  <div class="foot"><span>ENSŌ · Simplificar para multiplicar</span><span>beenso.com</span></div>
+</section>
+
+</body>
+</html>
