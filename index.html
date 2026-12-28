@@ -134,6 +134,13 @@
   .price .amount small{font-size:20px;font-weight:600;color:var(--text-2);letter-spacing:0}
   .price.main{background:var(--blue-wash)}
   .price.main .tag{color:var(--blue)}
+  .payback{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .pb{padding:36px 44px}
+  .pb + .pb{border-left:1px solid var(--line)}
+  .pb.on{background:var(--blue-wash)}
+  .pb .tag{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+  .pb.on .tag{color:var(--blue)}
+  .pbn{font-family:"Inter Tight";font-weight:800;font-size:52px;letter-spacing:-.04em;margin:10px 0 6px}
   .guarantee{margin-top:32px;padding:32px 36px;border-left:2px solid var(--blue);background:var(--bg-2);border-radius:0 12px 12px 0}
   .guarantee b{font-family:"Inter Tight";font-size:20px;display:block;margin-bottom:8px}
   .guarantee p{color:var(--text)}
@@ -148,7 +155,8 @@
   @media (max-width:900px){
     section{padding:88px 0}
     .compare,.calc,.build,.why,.invest{grid-template-columns:1fr}
-    .side + .side,.price + .price{border-left:0;border-top:1px solid var(--line)}
+    .side + .side,.price + .price,.pb + .pb{border-left:0;border-top:1px solid var(--line)}
+    .payback{grid-template-columns:1fr}
     .item,.item:nth-child(even){padding:32px 0;border-left:0}
     .steps{grid-template-columns:1fr 1fr;row-gap:48px}
     .route::before{display:none}
@@ -404,6 +412,12 @@
       </div>
     </div>
 
+    <div class="payback">
+      <div class="pb"><div class="tag">Con 1 cliente nuevo</div><div class="pbn" id="pb1">3 meses</div><p>Recuperas la inversión antes de terminar el acompañamiento.</p></div>
+      <div class="pb on"><div class="tag">Con 2 clientes nuevos</div><div class="pbn" id="pb2">1,5 meses</div><p>Recuperas la inversión a mitad del programa. Lo demás es ganancia.</p></div>
+    </div>
+    <p class="muted" id="pb-note" style="margin-top:14px">Sobre el pago de contado y clientes de USD 1.500 al mes (el valor que pongas en la calculadora).</p>
+
     <div class="guarantee">
       <b>Lo del día 30 lo garantizamos</b>
       <p>Si al día 30 no tienes tu playbook documentado y tus reglas de decisión en manos de tu equipo, seguimos trabajando sin costo hasta que estén.</p>
@@ -456,6 +470,9 @@
       t = `Hoy te caben <span class="big">${today}</span> clientes. Con ENSŌ, <span class="big">${enso}</span>: unos <span class="big">USD ${fmt(extra*fee)}</span> más al mes. Para llegar a 20, el equipo tiene que asumir todavía más de lo que hoy hace por ti.`;
     }
     $('verdict-text').innerHTML = t;
+    const m = k => { const v = Math.round(4500/(fee*k)*2)/2; return (v <= 0.5 ? 'menos de 1 mes' : v.toString().replace('.', ',') + (v === 1 ? ' mes' : ' meses')); };
+    $('pb1').textContent = m(1); $('pb2').textContent = m(2);
+    $('pb-note').textContent = `Sobre el pago de contado y clientes de USD ${fmt(fee)} al mes (el valor que pongas en la calculadora).`;
   }
   ['hours','perClient','freed','fee'].forEach(id => $(id).addEventListener('input', update));
   update();
