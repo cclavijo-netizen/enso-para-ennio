@@ -401,22 +401,21 @@
 
     <div class="invest">
       <div class="price main">
-        <div class="tag">De contado</div>
-        <div class="amount">USD 4.500 <small>+ IVA</small></div>
-        <p>Un pago al arrancar.</p>
+        <div class="tag">ENSŌ Master · Enero 2027</div>
+        <div class="amount">USD 7.500 <small>+ IVA</small></div>
+        <p>4 meses. Arrancamos la primera semana de enero.</p>
       </div>
       <div class="price">
-        <div class="tag">En dos pagos</div>
-        <div class="amount">USD 5.200 <small>+ IVA</small></div>
-        <p>La mitad al arrancar y la mitad al segundo mes.</p>
+        <div class="tag">Lo que incluye</div>
+        <p style="margin-top:14px;color:var(--text)">Acompañamiento de Camilo y Mateo · tu playbook y tus reglas de decisión · agentes configurados sobre tu método · comunidad ENSŌ.</p>
       </div>
     </div>
 
     <div class="payback">
-      <div class="pb"><div class="tag">Con 1 cliente nuevo</div><div class="pbn" id="pb1">3 meses</div><p>Recuperas la inversión antes de terminar el acompañamiento.</p></div>
-      <div class="pb on"><div class="tag">Con 2 clientes nuevos</div><div class="pbn" id="pb2">1,5 meses</div><p>Recuperas la inversión a mitad del programa. Lo demás es ganancia.</p></div>
+      <div class="pb"><div class="tag">Con 1 cliente nuevo</div><div class="pbn" id="pb1">5 meses</div><p>Para recuperar la inversión con un solo cliente. En un año te deja más del doble.</p></div>
+      <div class="pb on"><div class="tag">Con 2 clientes nuevos</div><div class="pbn" id="pb2">2,5 meses</div><p>Para recuperarla con dos: antes de terminar el acompañamiento. Lo demás es ganancia.</p></div>
     </div>
-    <p class="muted" id="pb-note" style="margin-top:14px">Sobre el pago de contado y clientes de USD 1.500 al mes (el valor que pongas en la calculadora).</p>
+    <p class="muted" id="pb-note" style="margin-top:14px">Sobre USD 7.500, antes de IVA, y clientes de USD 1.500 al mes (el valor que pongas en la calculadora).</p>
 
     <div class="guarantee">
       <b>Lo del día 30 lo garantizamos</b>
@@ -470,9 +469,9 @@
       t = `Hoy te caben <span class="big">${today}</span> clientes. Con ENSŌ, <span class="big">${enso}</span>: unos <span class="big">USD ${fmt(extra*fee)}</span> más al mes. Para llegar a 20, el equipo tiene que asumir todavía más de lo que hoy hace por ti.`;
     }
     $('verdict-text').innerHTML = t;
-    const m = k => { const v = Math.round(4500/(fee*k)*2)/2; return (v <= 0.5 ? 'menos de 1 mes' : v.toString().replace('.', ',') + (v === 1 ? ' mes' : ' meses')); };
+    const m = k => { const v = Math.round(7500/(fee*k)*2)/2; return (v <= 0.5 ? 'menos de 1 mes' : v.toString().replace('.', ',') + (v === 1 ? ' mes' : ' meses')); };
     $('pb1').textContent = m(1); $('pb2').textContent = m(2);
-    $('pb-note').textContent = `Sobre el pago de contado y clientes de USD ${fmt(fee)} al mes (el valor que pongas en la calculadora).`;
+    $('pb-note').textContent = `Sobre USD 7.500, antes de IVA, y clientes de USD ${fmt(fee)} al mes (el valor que pongas en la calculadora).`;
   }
   ['hours','perClient','freed','fee'].forEach(id => $(id).addEventListener('input', update));
   update();
